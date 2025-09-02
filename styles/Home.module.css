@@ -1,0 +1,142 @@
+/*
+  Styles for the Home page sections.  
+
+  The hero section occupies the full viewport height and displays
+  the background image supplied by the client.  The blur applied
+  through inline styles in the React component uses the `filter`
+  property.  The second section is a simple white canvas that
+  becomes visible once the user scrolls past the hero.
+*/
+
+.hero {
+  height: 100vh;
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* The navbar sits on top, so there’s no need for padding here */
+}
+
+.whiteSection {
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding: 2rem;
+}
+
+/*
+  Section containing the animated body illustration and service
+  descriptions.  The container centres its contents and provides
+  breathing room around the illustration and text.
+*/
+/*
+  The body section starts transparent.  It becomes fully visible
+  when the IntersectionObserver marks it as visible (via the
+  `.visible` class).
+*/
+.bodySection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+/* When visible, fade the entire section in */
+.visible {
+  opacity: 1;
+}
+
+/*
+  Container for the body images that slides in from the right when the
+  section enters the viewport.  The overflow is hidden to clip
+  off-screen parts during the animation.
+*/
+/*
+  The image container holds both the blurred and sharp versions of the
+  illustration.  The slide‑in animation is applied only when the
+  parent section becomes visible.
+*/
+.bodyImageContainer {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  overflow: hidden;
+}
+
+/* Apply the slide‑in animation only when the parent has the visible class */
+.visible .bodyImageContainer {
+  animation: slideIn 1.5s ease-out forwards;
+}
+
+/*
+  Keyframes for horizontal slide-in animation: the element begins
+  fully translated to the right and fades in while moving to its
+  natural position.
+*/
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Common sizing for the two images.  They are absolutely positioned
+   and centred horizontally within their container. */
+.bodyImage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: auto;
+  transition: opacity 0.6s ease;
+}
+
+/* Blurred image shown initially */
+.blur {
+  opacity: 1;
+}
+
+/* Sharp image hidden initially */
+.net {
+  opacity: 0;
+}
+
+/* On hover, reveal the sharp image and hide the blurred one */
+.bodyImageContainer:hover .net {
+  opacity: 1;
+}
+
+.bodyImageContainer:hover .blur {
+  opacity: 0;
+}
+
+/* Styling for the service text below the illustration */
+/* Fade in the service text once the section is visible */
+.serviceTexts {
+  margin-top: 1.5rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.visible .serviceTexts {
+  opacity: 1;
+}
+
+.serviceTexts h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.serviceTexts p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 800px;
+}
